@@ -96,6 +96,84 @@
 - benzene showed a stronger positive correlation.
 - this suggests that pollution index may be a confounding variable in the initial analysis.
 
+## PW4 : 
+
+- A7 — Classification Metrics
+
+- the Decision Tree performed better than KNN across all evaluated metrics.
+- it achieved an accuracy of 88.06%, compared to 83.58% for KNN. Its precision was 82.43%, recall was 84.72%, and F1-score was 83.56%.
+- for a construction site, False Negatives are particularly dangerous because concrete that does not meet the required strength may be incorrectly classified. Therefore, Recall is an important metric.
+- the Decision Tree produced 11 False Negatives, compared to 18 for KNN, making it the better-performing model in this experiment.
+
+- A7 - Threshold Analysis
+
+- Four thresholds (0.3, 0.5, 0.7 and 0.9) were tested using the Decision Tree model.
+- All four thresholds produced identical results:
+  - Precision: 0.8243
+  - Recall: 0.8472
+  - F1-score: 0.8356
+- Changing the threshold did not affect the classification results.
+- This is likely because the Decision Tree produced probabilities sufficiently far from the tested thresholds.
+#### Feature Importance Comparison
+
+The following figure compares standardized coefficients,
+decision tree importance and permutation importance.
+![Feature Importance Comparison](PW4/Figure_5.png)
+
+**Analysis:**
+
+- Cement and age were among the most important predictors of concrete strength.
+- Water showed a negative coefficient in the linear regression model.
+- Superplasticizer was also important according to the Decision Tree model.
+- The three methods produced different rankings because they measure feature importance differently.
+- Feature importance shows predictive relationships, not necessarily causal relationships.
+
+# pw4 – data analysis and workflow
+
+## project overview
+
+this project includes two data analysis sessions using python and snakemake.
+
+## session a – concrete data
+
+. downloaded the concrete dataset from uc irvine machine learning repository.
+. analysed the data using machine learning methods.
+. compared knn and decision tree models.
+. calculated accuracy, precision, recall and f1-score.
+. analysed feature importance using different methods.
+. saved the results and plots.
+
+## session b – wine data
+
+. loaded and scaled the wine dataset.
+. applied principal component analysis (pca).
+. analysed explained variance and feature loadings.
+. visualised wine samples using the first two principal components.
+. applied k-means clustering.
+. used the elbow method to choose the number of clusters.
+. compared clustering results and calculated agreement scores.
+
+## workflow
+
+-snakemake is used to automate both sessions and manage dependencies between files.
+- to run the complete workflow:
+- bash
+snakemake --cores 1
+## outputs
+
+. `results/a_metrics.csv`
+. `results/b_agreement.csv`
+. figures showing the analysis results.
+
+## tools used
+
+. python
+. pandas
+. numpy
+. matplotlib
+. scikit-learn
+. snakemake
+
 ## PW5 how far away was the earthquake
 
 - the p wave arrived at 108.42 s and the s wave at 144.08 s
