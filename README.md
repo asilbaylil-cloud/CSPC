@@ -8,7 +8,7 @@
 - create the environment
 - branch work started
 
-##PW1 lab B : data,plotting and automation
+## PW1 lab B : data,plotting and automation
 
 -what was built :
 
@@ -16,7 +16,7 @@
 - the observed data follows the same decreasing trend as the analytical decay law
 - the Snakefile creates figure.png from decay_observed.csv using plot.py  
 
-##PW2 lab A : motion from tracking data
+## PW2 lab A : motion from tracking data
 
 -what was done :
 
@@ -25,7 +25,78 @@
 - mean acceleration: -8.58 m/s2 standard deviation: 28.72 m/s2
 - saved the three plots as a motion.png
 
-##PW5 how far away was the earthquake
+## PW3 : 
+
+- 1. are they normally distributed
+
+- the Shapiro-Wilk test was used to check the normality of the four continuous variables. the significance level was set to 0.05.
+- all four variables had p-values below 0.05. Therefore, the null hypothesis of normality was rejected for all variables.
+- Age: p = 0.00607
+- Chol: p = 5.91 × 10⁻⁹
+- Trestbps: p = 1.80 × 10⁻⁶
+- Thalach: p = 6.996 × 10⁻⁵
+- none of the four variables can be considered normally distributed according to the Shapiro-Wilk test.
+
+
+- 2. load the data
+
+- loaded heart.csv using pandas.
+- dataset shape: 303 rows and 14 columns.
+- selected four continuous variables: age, chol, trestbps and thalach.
+- used df.describe() to calculate summary statistics.
+
+- 3. the shape of each variable
+
+- Age: The distribution is unimodal, with most values between 50 and 65 years.
+- Chol: The distribution is right-skewed, with a long tail towards higher values.
+- Trestbps: The distribution is slightly right-skewed, with most values around 110-140.
+- Thalach: The distribution is slightly left-skewed, with most values around 145-175.
+- the four distributions were visualised using histograms saved in distributions.png.
+
+- 4. is the effect real?
+
+- the Mann-Whitney U test was used to compare maximum heart rate (thalach) between healthy patients and patients with heart disease.
+- disease group mean: 139.26
+- healthy group mean: 158.38
+- U statistic: 5806.5
+- p-value: 1.861 × 10⁻¹³
+- since the p-value is below 0.05, there is a statistically significant difference between the two groups. Patients with heart disease have a lower mean maximum heart rate   than  healthy patients.
+- disease group SEM: 1.9163
+- healthy group SEM: 1.4992
+- a bar chart with error bars was created to compare the two group means. The error bars represent the standard error of the mean (SEM).
+- the graph agrees with the statistical test: the healthy group has a higher mean maximum heart rate than the disease group.
+
+- 5. do age and maximum heart rate move together?
+
+- spearman correlation was used to investigate the relationship between age and maximum heart rate (thalach).
+- spearman correlation coefficient: -0.3916
+- p-value: 1.51 × 10⁻¹²
+- the results show a moderate negative correlation between age and maximum heart rate. Since the p-value is below 0.05, the correlation is statistically significant.
+- this suggests that maximum heart rate tends to decrease as age increases. However, correlation does not imply causation.
+- a scatter plot was created and saved as age_thalach.png.
+
+
+- 6. naive chemical analysis
+
+- benzene correlation with malignancy: 0.3765
+- benzene p-value: 4.956 × 10^-35
+- cadmium correlation with malignancy: 0.8849
+- cadmium p-value: approximately 0
+- initially, cadmium showed a much stronger positive correlation with malignancy than benzene.
+
+- 7. controlling for pollution
+
+- the dataset was restricted to patients with pollution_index between 40 and 60.
+- number of patients after filtering: 199
+- benzene correlation: 0.7093
+- benzene p-value: 9.726 × 10^-32
+- cadmium correlation: 0.2972
+- cadmium p-value: 2.016 × 10^-5
+- after controlling for pollution index, the correlation between cadmium and malignancy decreased considerably.
+- benzene showed a stronger positive correlation.
+- this suggests that pollution index may be a confounding variable in the initial analysis.
+
+## PW5 how far away was the earthquake
 
 - the p wave arrived at 108.42 s and the s wave at 144.08 s
 - using the p wave velocity of 6.2 km/s and the s wave velocity of 3.6 km/s:
